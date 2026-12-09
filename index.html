@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>한경만 담당자 · 보험 상담 및 칼럼</title>
+<meta name="description" content="한경만 담당자(현대홈쇼핑GA)의 보장 점검 안내 페이지. 중복·빈틈 점검, 검사·청구 코드 안내, 보험 상식 칼럼과 무료 상담 문의.">
+<meta name="color-scheme" content="light dark">
+<style>
+  :root{
+    --bg:#F7F4EC;
+    --paper:#FFFFFF;
+    --paper-cool:#F8F9FB;
+    --ink:#0F1E36;
+    --ink-soft:#22314A;
+    --slate:#46536A;
+    --muted:#6E7A8D;
+    --line:#E2DCCE;
+    --line-strong:#CFC6B2;
+    --gold:#C8922A;
+    --gold-soft:#E8CE97;
+    --gold-tint:#F7EFDD;
+    --navy:#0F1E36;
+    --navy-2:#172B49;
+    --on-navy:#F3EFE4;
+    --navy-muted:#A9B6CB;
+    --bar:rgba(247,244,236,.92);
+    --btn-bg:#0F1E36;
+    --btn-ink:#F3EFE4;
+    --ok:#1F7A55;
+    --shadow:0 22px 48px -34px rgba(15,30,54,.55);
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0A1220;
+      --paper:#101B2C;
+      --paper-cool:#0D1726;
+      --ink:#EEF1F6;
+      --ink-soft:#D8DFEA;
+      --slate:#B6C1D2;
+      --muted:#8B99AE;
+      --line:#22304A;
+      --line-strong:#33445F;
+      --gold:#DCA94A;
+      --gold-soft:#6B5730;
+      --gold-tint:#1A2334;
+      --navy:#0D1828;
+      --navy-2:#132138;
+      --on-navy:#EDE8DB;
+      --navy-muted:#96A6BE;
+      --bar:rgba(10,18,32,.92);
+      --btn-bg:#DCA94A;
+      --btn-ink:#16202F;
+      --ok:#58C795;
+      --shadow:0 22px 48px -30px rgba(0,0,0,.9);
+    }
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{
+    -webkit-text-size-adjust:100%;
+    scroll-behavior:smooth;
+  }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4,.serif{font-family:'Hahmlet','Pretendard',serif;}
+  section[id]{scroll-margin-top:74px;}
+  p{margin:0;}
+  a{color:inherit;}
+  button{font-family:inherit;}
+  ::selection{background:var(--gold-soft);color:var(--ink);}
+
+  .wrap{
+    width:100%;
+    max-width:1090px;
+    margin:0 auto;
+    padding-left:20px;
+    padding-right:20px;
+  }
+  @media (min-width:900px){
+    .wrap{padding-left:36px;padding-right:36px;}
+  }
+
+  :focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+    border-radius:2px;
+  }
+
+  /* ── top bar ─────────────────────────────── */
+  .topbar{
+    position:sticky;
+    top:0;
+    z-index:40;
+    background:var(--bar);
+    -webkit-backdrop-filter:saturate(150%) blur(14px);
+    backdrop-filter:saturate(150%) blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    height:60px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    text-decoration:none;
+    flex:0 0 auto;
+  }
+  .brand-mark{
+    width:30px;height:30px;
+    display:grid;place-items:center;
+    border:1px solid var(--gold);
+    border-radius:50%;
+    color:var(--gold);
+    font-family:'Bodoni Moda','Hahmlet',serif;
+    font-size:10.5px;
+    letter-spacing:.06em;
+    padding-top:1px;
+  }
+  .brand-text{
+    font-family:'Hahmlet',serif;
+    font-size:15px;
+    color:var(--ink);
+    letter-spacing:-.01em;
+    white-space:nowrap;
+  }
+  .brand-text em{
+    font-style:normal;
+    font-size:11px;
+    letter-spacing:.12em;
+    color:var(--muted);
+    margin-left:6px;
+  }
+  @media (max-width:520px){
+    .brand-text em{display:none;}
+    .brand-text{font-size:14px;}
+    .brand-mark{width:28px;height:28px;font-size:10px;}
+    .nav a{padding:8px 8px 9px;font-size:12px;}
+    .nav a::after{left:8px;right:8px;}
+  }
+  @media (max-width:420px){
+    .brand-text{display:none;}
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    gap:2px;
+    overflow-x:auto;
+    scrollbar-width:none;
+    min-width:0;
+    -webkit-overflow-scrolling:touch;
+  }
+  .nav::-webkit-scrollbar{display:none;}
+  .nav a{
+    flex:0 0 auto;
+    position:relative;
+    padding:8px 9px 9px;
+    font-size:12.5px;
+    letter-spacing:.02em;
+    color:var(--slate);
+    text-decoration:none;
+    white-space:nowrap;
+    transition:color .18s;
+  }
+  .nav a::after{
+    content:"";
+    position:absolute;
+    left:9px;right:9px;bottom:2px;
+    height:1px;
+    background:var(--gold);
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:transform .22s ease;
+  }
+  .nav a:hover{color:var(--ink);}
+  .nav a.active{color:var(--ink);}
+  .nav a.active::after{transform:scaleX(1);}
+  @media (min-width:760px){
+    .nav a{font-size:13.5px;padding:8px 13px 9px;}
+    .nav a::after{left:13px;right:13px;}
+  }
+
+  /* ── hero ────────────────────────────────── */
+  .hero{padding:44px 0 0;}
+  @media (min-width:900px){.hero{padding:68px 0 0;}}
+  .hero-grid{display:grid;gap:34px;}
+  @media (min-width:900px){
+    .hero-grid{
+      grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+      gap:56px;
+      align-items:start;
+    }
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-size:11.5px;
+    letter-spacing:.19em;
+    color:var(--gold);
+    text-transform:uppercase;
+    font-weight:500;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px;height:1px;
+    background:var(--gold);
+  }
+  h1{
+    margin:16px 0 0;
+    font-weight:600;
+    font-size:clamp(33px,7.4vw,58px);
+    line-height:1.26;
+    letter-spacing:-.025em;
+    color:var(--ink);
+  }
+  @media (min-width:900px){
+    h1{font-size:clamp(42px,4.2vw,60px);line-height:1.2;}
+  }
+  h1 .accent{
+    color:var(--gold);
+    position:relative;
+    white-space:nowrap;
+  }
+  .hero-sub{
+    margin-top:18px;
+    max-width:52ch;
+    color:var(--slate);
+    font-size:14.5px;
+    line-height:1.8;
+    letter-spacing:-.005em;
+  }
+  @media (min-width:900px){.hero-sub{font-size:15.5px;}}
+  .hero-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:26px;
+  }
+  .hero-note{
+    margin-top:14px;
+    font-size:12px;
+    color:var(--muted);
+    letter-spacing:.01em;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:13px 19px;
+    border:1px solid transparent;
+    border-radius:2px;
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:-.005em;
+    text-decoration:none;
+    cursor:pointer;
+    transition:background .18s,border-color .18s,color .18s,transform .18s;
+  }
+  .btn-primary{
+    background:var(--btn-bg);
+    color:var(--btn-ink);
+    border-color:var(--btn-bg);
+  }
+  .btn-primary:hover{filter:brightness(1.12);}
+  .btn-ghost{
+    background:transparent;
+    color:var(--ink);
+    border-color:var(--line-strong);
+  }
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+  .btn:disabled{opacity:.42;cursor:not-allowed;filter:none;}
+  .btn svg{width:15px;height:15px;flex:0 0 auto;}
+
+  /* profile plate */
+  .plate{
+    position:relative;
+    overflow:hidden;
+    padding:26px 24px 24px;
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(200,146,42,.22) 0%, rgba(200,146,42,0) 58%),
+      linear-gradient(158deg,var(--navy) 0%,var(--navy-2) 100%);
+    color:var(--on-navy);
+    box-shadow:var(--shadow);
+  }
+  .plate::after{
+    content:"";
+    position:absolute;
+    inset:10px;
+    border:1px solid rgba(200,146,42,.28);
+    pointer-events:none;
+  }
+  .plate-top{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    position:relative;
+    z-index:1;
+  }
+  .monogram{
+    width:72px;height:72px;
+    flex:0 0 auto;
+    display:grid;place-items:center;
+    border:1px solid rgba(200,146,42,.55);
+    border-radius:50%;
+    font-family:'Bodoni Moda','Hahmlet',serif;
+    font-size:20px;
+    letter-spacing:.08em;
+    color:var(--gold);
+    padding-top:2px;
+  }
+  .monogram-photo{
+    width:88px;height:88px;
+    overflow:hidden;
+    padding:0;
+    background:#FFFFFF;
+    border:1px solid rgba(200,146,42,.75);
+    box-shadow:0 0 0 4px rgba(200,146,42,.16),0 12px 26px -16px rgba(0,0,0,.85);
+  }
+  .monogram-photo img{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center top;
+  }
+  @media (max-width:520px){
+    .monogram-photo{width:78px;height:78px;box-shadow:0 0 0 3px rgba(200,146,42,.16),0 10px 22px -14px rgba(0,0,0,.85);}
+  }
+  @media (max-width:400px){
+    .plate-name{font-size:19px;}
+    .plate-role{font-size:11px;}
+  }
+  .plate-name{
+    font-family:'Hahmlet',serif;
+    font-size:21px;
+    letter-spacing:-.01em;
+    margin:0;
+    line-height:1.35;
+  }
+  .plate-role{
+    margin:4px 0 0;
+    font-size:12px;
+    letter-spacing:.06em;
+    color:var(--navy-muted);
+  }
+  .plate-rule{
+    height:1px;
+    background:linear-gradient(90deg,rgba(200,146,42,.65),rgba(200,146,42,0));
+    margin:22px 0 4px;
+    position:relative;
+    z-index:1;
+  }
+  .plate-list{
+    margin:0;
+    padding:0;
+    list-style:none;
+    position:relative;
+    z-index:1;
+  }
+  .plate-list li{
+    display:grid;
+    grid-template-columns:64px minmax(0,1fr);
+    gap:10px;
+    padding:11px 0;
+    border-bottom:1px solid rgba(255,255,255,.08);
+    font-size:13.5px;
+  }
+  .plate-list li:last-child{border-bottom:0;}
+  .plate-list dt,
+  .plate-list .k{
+    font-size:11.5px;
+    letter-spacing:.1em;
+    color:var(--navy-muted);
+    padding-top:2px;
+  }
+  .plate-list .v{color:var(--on-navy);}
+  .plate-list .v a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(200,146,42,.4);padding-bottom:1px;}
+  .plate-motto{
+    position:relative;
+    z-index:1;
+    margin:16px 0 0;
+    font-family:'Hahmlet',serif;
+    font-size:13.5px;
+    line-height:1.7;
+    color:var(--navy-muted);
+  }
+
+  .trust-strip{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    margin-top:38px;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .trust-strip div{
+    padding:16px 10px 15px 0;
+    border-right:1px solid var(--line);
+  }
+  .trust-strip div:last-child{border-right:0;}
+  .trust-strip div + div{padding-left:14px;}
+  .trust-strip .t{
+    font-family:'Hahmlet',serif;
+    font-size:13.5px;
+    color:var(--ink);
+    letter-spacing:-.01em;
+  }
+  .trust-strip .d{
+    margin-top:3px;
+    font-size:11.5px;
+    color:var(--muted);
+    line-height:1.5;
+  }
+
+  /* ── sections ────────────────────────────── */
+  .section{padding:56px 0 0;}
+  @media (min-width:900px){.section{padding:78px 0 0;}}
+  .sec-head{
+    border-top:1px solid var(--line-strong);
+    padding-top:20px;
+    margin-bottom:26px;
+  }
+  .sec-num{
+    display:block;
+    font-family:'Hahmlet',serif;
+    font-size:11.5px;
+    letter-spacing:.24em;
+    color:var(--gold);
+    margin-bottom:10px;
+  }
+  .sec-head h2{
+    margin:0;
+    font-size:clamp(23px,4.6vw,31px);
+    font-weight:600;
+    line-height:1.36;
+    letter-spacing:-.02em;
+    color:var(--ink);
+  }
+  .sec-head .lead{
+    margin-top:10px;
+    max-width:60ch;
+    font-size:13.8px;
+    line-height:1.8;
+    color:var(--slate);
+  }
+  .sec-head .lead strong{color:var(--ink);font-weight:600;}
+  @media (min-width:900px){
+    .sec-head .lead{font-size:14.5px;}
+  }
+
+  /* about */
+  .about-grid{display:grid;gap:26px;}
+  @media (min-width:880px){
+    .about-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;align-items:start;}
+  }
+  .about-copy p{
+    font-size:14px;
+    line-height:1.9;
+    color:var(--slate);
+    letter-spacing:-.004em;
+  }
+  .about-copy p + p{margin-top:14px;}
+  .about-copy strong{color:var(--ink);font-weight:600;}
+  .principles{
+    margin:0;
+    padding:0;
+    list-style:none;
+    border-top:1px solid var(--line);
+  }
+  .principles li{
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr);
+    gap:14px;
+    padding:15px 0 14px;
+    border-bottom:1px solid var(--line);
+  }
+  .principles .n{
+    font-family:'Hahmlet',serif;
+    font-size:11.5px;
+    letter-spacing:.1em;
+    color:var(--gold);
+    padding-top:3px;
+  }
+  .principles .t{
+    font-family:'Hahmlet',serif;
+    font-size:14.5px;
+    color:var(--ink);
+    letter-spacing:-.01em;
+  }
+  .principles .d{
+    margin-top:3px;
+    font-size:12.8px;
+    line-height:1.7;
+    color:var(--muted);
+  }
+
+  .pullquote{
+    margin:44px 0 0;
+    padding:26px 0 0;
+    border-top:1px solid var(--line);
+    display:grid;
+    gap:4px;
+  }
+  .pullquote p{
+    font-family:'Hahmlet',serif;
+    font-size:clamp(19px,3.6vw,25px);
+    line-height:1.62;
+    letter-spacing:-.02em;
+    color:var(--ink);
+  }
+  .pullquote p::before{
+    content:"“";
+    color:var(--gold);
+    margin-right:2px;
+  }
+  .pullquote p::after{
+    content:"”";
+    color:var(--gold);
+    margin-left:2px;
+  }
+  .pullquote span{
+    font-size:11.5px;
+    letter-spacing:.12em;
+    color:var(--muted);
+  }
+
+  /* fields */
+  .fields{
+    display:grid;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  @media (min-width:720px){
+    .fields{grid-template-columns:1fr 1fr;}
+  }
+  .field{
+    background:var(--paper);
+    padding:24px 22px 26px;
+    position:relative;
+    transition:background .2s;
+  }
+  .field:hover{background:var(--paper-cool);}
+  .field .idx{
+    font-family:'Hahmlet',serif;
+    font-size:11.5px;
+    letter-spacing:.16em;
+    color:var(--gold);
+  }
+  .field h3{
+    margin:9px 0 0;
+    font-size:18px;
+    font-weight:600;
+    line-height:1.45;
+    letter-spacing:-.015em;
+    color:var(--ink);
+  }
+  .field .sub{
+    margin-top:4px;
+    font-size:12.5px;
+    color:var(--muted);
+    letter-spacing:.01em;
+  }
+  .field ul{
+    margin:14px 0 0;
+    padding:0;
+    list-style:none;
+    display:grid;
+    gap:7px;
+  }
+  .field li{
+    position:relative;
+    padding-left:14px;
+    font-size:13.4px;
+    line-height:1.68;
+    color:var(--slate);
+  }
+  .field li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:.72em;
+    width:5px;
+    height:1px;
+    background:var(--gold);
+  }
+
+  /* columns */
+  .articles{display:grid;gap:12px;}
+  .article{
+    background:var(--paper);
+    border:1px solid var(--line);
+  }
+  .article summary{
+    list-style:none;
+    cursor:pointer;
+    padding:20px 20px 19px;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:4px 16px;
+    align-items:start;
+  }
+  .article summary::-webkit-details-marker{display:none;}
+  .article summary::marker{content:"";}
+  @media (min-width:760px){
+    .article summary{padding:24px 26px 23px;gap:6px 24px;}
+  }
+  .a-head{display:block;min-width:0;}
+  .tag{
+    font-size:10.5px;
+    letter-spacing:.16em;
+    color:var(--gold);
+    display:block;
+    margin-bottom:6px;
+  }
+  .a-title{
+    display:block;
+    font-family:'Hahmlet',serif;
+    font-size:17px;
+    font-weight:600;
+    line-height:1.5;
+    letter-spacing:-.015em;
+    color:var(--ink);
+  }
+  @media (min-width:760px){.a-title{font-size:19px;}}
+  .article .sum{
+    display:block;
+    font-size:13px;
+    line-height:1.7;
+    color:var(--muted);
+    margin-top:3px;
+  }
+  .article .sum b{color:var(--slate);font-weight:500;}
+  .chev{
+    grid-row:1;
+    grid-column:2;align-self:start;
+    width:30px;height:30px;
+    margin-top:4px;
+    display:grid;place-items:center;
+    border:1px solid var(--line-strong);
+    border-radius:50%;
+    color:var(--slate);
+    transition:transform .25s ease,border-color .2s,color .2s;
+  }
+  .chev svg{width:12px;height:12px;}
+  .article[open] .chev{
+    transform:rotate(180deg);
+    border-color:var(--gold);
+    color:var(--gold);
+  }
+  .article[open] summary{border-bottom:1px solid var(--line);}
+  .article-inner{
+    padding:20px 20px 24px;
+    font-size:14.3px;
+    line-height:1.85;
+    color:var(--slate);
+    letter-spacing:-.003em;
+  }
+  @media (min-width:760px){
+    .article-inner{padding:24px 26px 28px;font-size:15px;}
+  }
+  .article-inner p + p{margin-top:12px;}
+  .article-inner h4{
+    margin:22px 0 8px;
+    font-size:14.5px;
+    font-weight:600;
+    color:var(--ink);
+    letter-spacing:-.01em;
+  }
+  .article-inner h4:first-child{margin-top:0;}
+  .article-inner ul{
+    margin:8px 0 0;
+    padding:0;
+    list-style:none;
+    display:grid;
+    gap:7px;
+  }
+  .article-inner li{
+    position:relative;
+    padding-left:15px;
+  }
+  .article-inner li::before{
+    content:"";
+    position:absolute;
+    left:0;top:.78em;
+    width:5px;height:1px;
+    background:var(--gold);
+  }
+  .article-inner strong{color:var(--ink);font-weight:600;}
+
+  .table-wrap{
+    margin:14px 0 4px;
+    border:1px solid var(--line);
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  table{
+    width:100%;
+    min-width:460px;
+    border-collapse:collapse;
+    font-size:12.5px;
+    line-height:1.65;
+  }
+  caption{
+    caption-side:top;
+    text-align:left;
+    padding:9px 12px;
+    font-size:11px;
+    letter-spacing:.06em;
+    color:var(--muted);
+    background:var(--paper-cool);
+    border-bottom:1px solid var(--line);
+  }
+  th{
+    text-align:left;
+    font-weight:600;
+    color:var(--ink);
+    background:var(--paper-cool);
+    padding:9px 12px;
+    border-bottom:1px solid var(--line);
+    font-size:11.5px;
+    letter-spacing:.03em;
+    white-space:nowrap;
+  }
+  td{
+    padding:9px 12px;
+    border-bottom:1px solid var(--line);
+    color:var(--slate);
+    vertical-align:top;
+  }
+  tr:last-child td{border-bottom:0;}
+  td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;}
+
+  @media (max-width:620px){
+    .table-wrap{overflow-x:visible;}
+    .table-wrap table{min-width:0;font-size:12.5px;}
+    .table-wrap thead{display:none;}
+    .table-wrap tbody,.table-wrap tr,.table-wrap th,.table-wrap td{display:block;}
+    .table-wrap tr{padding:11px 12px;border-bottom:1px solid var(--line);}
+    .table-wrap tr:last-child{border-bottom:0;}
+    .table-wrap td{border-bottom:0;padding:2px 0;}
+    .table-wrap td:first-child{
+      font-family:'Hahmlet',serif;
+      font-size:13.5px;
+      white-space:normal;
+      margin-bottom:3px;
+    }
+    .table-wrap td + td::before{
+      content:attr(data-label);
+      display:block;
+      font-size:10px;
+      letter-spacing:.08em;
+      color:var(--muted);
+      margin-top:3px;
+    }
+  }
+
+  .note{
+    margin:14px 0 0;
+    border-left:2px solid var(--gold);
+    background:var(--gold-tint);
+    padding:11px 14px;
+    font-size:12.6px;
+    line-height:1.75;
+    color:var(--ink-soft);
+  }
+  .cite{
+    margin-top:16px;
+    padding-top:11px;
+    border-top:1px solid var(--line);
+    font-size:11.5px;
+    line-height:1.7;
+    color:var(--muted);
+  }
+
+  /* contact */
+  .contact-grid{display:grid;gap:26px;}
+  @media (min-width:920px){
+    .contact-grid{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:46px;align-items:start;}
+  }
+  .checklist{
+    margin:0;
+    padding:0;
+    list-style:none;
+    border-top:1px solid var(--line);
+  }
+  .checklist li{
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr);
+    gap:13px;
+    padding:13px 0;
+    border-bottom:1px solid var(--line);
+    font-size:13.2px;
+    line-height:1.7;
+    color:var(--slate);
+  }
+  .checklist .n{
+    font-family:'Hahmlet',serif;
+    font-size:11px;
+    letter-spacing:.1em;
+    color:var(--gold);
+    padding-top:3px;
+  }
+  .checklist b{color:var(--ink);font-weight:600;}
+  .call-block{
+    margin-top:22px;
+    padding:20px;
+    background:var(--navy);
+    color:var(--on-navy);
+    border:1px solid rgba(200,146,42,.32);
+    position:relative;
+  }
+  .call-block .k{
+    font-size:11px;
+    letter-spacing:.16em;
+    color:var(--navy-muted);
+  }
+  .call-block .tel{
+    display:block;
+    margin:6px 0 2px;
+    font-family:'Hahmlet',serif;
+    font-size:23px;
+    letter-spacing:.01em;
+    color:var(--on-navy);
+    text-decoration:none;
+  }
+  .call-block .tel:hover{color:var(--gold);}
+  .call-block .hint{
+    font-size:11.5px;
+    color:var(--navy-muted);
+    line-height:1.6;
+  }
+
+  .form-card{
+    position:relative;
+    background:var(--paper);
+    border:1px solid var(--line);
+    padding:22px 20px 20px;
+    box-shadow:var(--shadow);
+  }
+  @media (min-width:600px){.form-card{padding:28px 28px 26px;}}
+  .form-card::before{
+    content:"";
+    position:absolute;
+    top:0;left:0;right:0;
+    height:3px;
+    background:linear-gradient(90deg,var(--gold) 0%,var(--gold-soft) 55%,rgba(200,146,42,0) 100%);
+  }
+  .form-card h3{
+    margin:2px 0 0;
+    font-size:17.5px;
+    font-weight:600;
+    letter-spacing:-.015em;
+    color:var(--ink);
+  }
+  .form-card .form-lead{
+    margin-top:5px;
+    font-size:12.5px;
+    color:var(--muted);
+    line-height:1.65;
+  }
+  form{margin-top:18px;}
+  .f{margin-bottom:16px;}
+  .f > label,
+  .f .group-label{
+    display:block;
+    margin-bottom:6px;
+    font-size:11.5px;
+    letter-spacing:.06em;
+    color:var(--muted);
+  }
+  .f .req{color:var(--gold);margin-left:2px;}
+  .f input,
+  .f textarea{
+    width:100%;
+    padding:11px 12px;
+    font-family:inherit;
+    font-size:16px;
+    color:var(--ink);
+    background:var(--paper-cool);
+    border:1px solid var(--line);
+    border-radius:2px;
+    transition:border-color .18s,box-shadow .18s;
+  }
+  .f input::placeholder,
+  .f textarea::placeholder{color:var(--muted);opacity:.75;}
+  .f textarea{min-height:76px;resize:vertical;line-height:1.65;}
+  .f input:focus,
+  .f textarea:focus{
+    outline:none;
+    border-color:var(--gold);
+    box-shadow:0 0 0 3px rgba(200,146,42,.15);
+  }
+  .chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+  }
+  .chip{
+    padding:8px 12px;
+    font-size:12.5px;
+    color:var(--slate);
+    background:var(--paper);
+    border:1px solid var(--line-strong);
+    border-radius:999px;
+    cursor:pointer;
+    transition:background .16s,color .16s,border-color .16s;
+  }
+  .chip:hover{border-color:var(--gold);color:var(--ink);}
+  .chip[aria-pressed="true"]{
+    background:var(--navy);
+    color:var(--on-navy);
+    border-color:var(--navy);
+  }
+  .counter{
+    margin-top:5px;
+    text-align:right;
+    font-size:11px;
+    color:var(--muted);
+    font-variant-numeric:tabular-nums;
+  }
+  .form-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:18px;
+  }
+  .form-actions .btn{flex:1 1 auto;}
+  .status{
+    min-height:1.2em;
+    margin-top:10px;
+    font-size:12px;
+    line-height:1.6;
+    color:var(--muted);
+  }
+  .status.ok{color:var(--ok);}
+  .status.warn{color:var(--gold);}
+
+  .preview{
+    margin-top:22px;
+    padding-top:18px;
+    border-top:1px solid var(--line);
+  }
+  .preview-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:8px;
+  }
+  .preview-head .k{
+    font-size:11.5px;
+    letter-spacing:.08em;
+    color:var(--gold);
+  }
+  .preview-head .h{
+    font-size:11px;
+    color:var(--muted);
+  }
+  .request{
+    margin:0;
+    min-height:112px;
+    padding:15px;
+    background:var(--paper-cool);
+    border:1px dashed var(--line-strong);
+    font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
+    font-size:13px;
+    line-height:1.75;
+    color:var(--ink-soft);
+    white-space:pre-wrap;
+    word-break:break-word;
+    overflow-wrap:anywhere;
+    user-select:text;
+    -webkit-user-select:text;
+    -webkit-touch-callout:default;
+  }
+  .request.empty{color:var(--muted);}
+
+  /* footer */
+  footer{
+    margin-top:64px;
+    background:var(--navy);
+    color:var(--on-navy);
+    border-top:1px solid rgba(200,146,42,.32);
+    padding:34px 0 calc(34px + env(safe-area-inset-bottom));
+  }
+  @media (min-width:900px){footer{margin-top:88px;padding-top:44px;}}
+  .foot-top{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:10px 20px;
+    padding-bottom:18px;
+    border-bottom:1px solid rgba(255,255,255,.1);
+  }
+  .foot-name{
+    font-family:'Hahmlet',serif;
+    font-size:16px;
+    letter-spacing:-.01em;
+  }
+  .foot-name em{
+    font-style:normal;
+    font-size:11.5px;
+    letter-spacing:.06em;
+    color:var(--navy-muted);
+    margin-left:8px;
+  }
+  .foot-tel{
+    font-size:13.5px;
+    color:var(--gold);
+    text-decoration:none;
+    letter-spacing:.04em;
+  }
+  .foot-tel:hover{text-decoration:underline;text-underline-offset:3px;}
+  .disclaimer{
+    margin-top:16px;
+    font-size:11px;
+    line-height:1.8;
+    color:var(--navy-muted);
+    max-width:76ch;
+  }
+  .disclaimer strong{color:rgba(243,239,228,.86);font-weight:500;}
+  .copyright{
+    margin-top:14px;
+    font-size:10.5px;
+    letter-spacing:.08em;
+    color:rgba(169,182,203,.72);
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *{transition-duration:.01ms !important;animation-duration:.01ms !important;}
+  }
+
+  @media (prefers-color-scheme: dark){
+    .chip[aria-pressed="true"]{
+      background:var(--gold-tint);
+      color:var(--gold);
+      border-color:var(--gold);
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap bar-inner">
+    <a class="brand" href="#top" aria-label="한경만 담당자, 맨 위로">
+      <span class="brand-mark" aria-hidden="true">MH</span>
+      <span class="brand-text">한경만<em>보험 상담</em></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="주요 섹션">
+      <a href="#about">소개</a>
+      <a href="#fields">상담분야</a>
+      <a href="#column">보험칼럼</a>
+      <a href="#contact">무료점검문의</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ── HERO ───────────────────────────── -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">현대홈쇼핑GA · 보장점검 상담</span>
+          <h1 id="hero-title">어려운 보험,<br><span class="accent">팩트만</span> 쉽게 풀어드립니다</h1>
+          <p class="hero-sub">
+            지금 가입된 보험을 하나씩 열어, 겹치는 특약과 비어 있는 보장을 정리해 드립니다.
+            상품을 앞세우기보다 증권에 적힌 사실만으로 객관적인 보장 점검을 하고, 필요한 부분만 1:1 맞춤으로 안내합니다.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">
+              무료 보장점검 문의
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="tel:01048719395">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.3a12 12 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              010-4871-9395
+            </a>
+          </div>
+          <p class="hero-note">상담은 보험 안내 목적으로 진행되며, 특정 상품 가입을 전제로 하지 않습니다.</p>
+        </div>
+
+        <aside class="plate" aria-label="프로필">
+          <div class="plate-top">
+            <span class="monogram monogram-photo"><img src="profile.jpg" alt="한경만 담당자 프로필 사진"></span>
+            <div>
+              <p class="plate-name">한경만 담당자</p>
+              <p class="plate-role">현대홈쇼핑GA · 보험 상담</p>
+            </div>
+          </div>
+          <div class="plate-rule"></div>
+          <ul class="plate-list">
+            <li><span class="k">소속</span><span class="v">현대홈쇼핑GA</span></li>
+            <li><span class="k">직함</span><span class="v">담당자</span></li>
+            <li><span class="k">연락처</span><span class="v"><a href="tel:01048719395">010-4871-9395</a></span></li>
+            <li><span class="k">상담</span><span class="v">전화 · 문자</span></li>
+          </ul>
+          <p class="plate-motto">증권에 적힌 그대로,<br>어려운 말은 쉬운 말로.</p>
+        </aside>
+      </div>
+
+      <div class="trust-strip" aria-label="안내 범위">
+        <div>
+          <div class="t">보장 점검</div>
+          <div class="d">중복·빈틈 확인</div>
+        </div>
+        <div>
+          <div class="t">청구 안내</div>
+          <div class="d">검사·코드 사전 확인</div>
+        </div>
+        <div>
+          <div class="t">1:1 상담</div>
+          <div class="d">전화 · 문자</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ABOUT ──────────────────────────── -->
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">01 — 소개</span>
+        <h2 id="about-title">상품보다 구조를 먼저 봅니다</h2>
+        <p class="lead">
+          보험은 많이 드는 것보다, 지금 필요한 곳에 제대로 들어가 있는지가 중요합니다.
+          가입된 증권을 기준으로 겹치는 담보와 비어 있는 담보를 하나씩 짚어 드립니다.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>
+            같은 보험료를 내도 어디에 얼마가 배분됐는지에 따라 실제로 받는 보장은 크게 달라집니다.
+            그래서 상담은 <strong>“무엇을 더 들까”가 아니라 “지금 무엇이 겹치고 무엇이 비었나”</strong>에서 시작합니다.
+          </p>
+          <p>
+            암 진단비가 일반암·유사암·소액암으로 나뉘어 있는지, 뇌혈관·심장질환 담보가 있는지,
+            실손이 중복인지, 갱신형이 얼마나 되는지 — 증권에 적힌 내용을 그대로 확인해 표로 정리해 드리고,
+            필요하면 청구 단계까지 함께 봅니다.
+          </p>
+        </div>
+
+        <ul class="principles">
+          <li>
+            <span class="n">01</span>
+            <div>
+              <div class="t">팩트만</div>
+              <div class="d">광고 문구 대신 약관과 증권에 적힌 내용으로 설명합니다.</div>
+            </div>
+          </li>
+          <li>
+            <span class="n">02</span>
+            <div>
+              <div class="t">구조부터</div>
+              <div class="d">특약을 더하기 전에 중복과 빈틈을 먼저 정리합니다.</div>
+            </div>
+          </li>
+          <li>
+            <span class="n">03</span>
+            <div>
+              <div class="t">청구까지</div>
+              <div class="d">가입으로 끝내지 않고 검사·청구 단계까지 안내합니다.</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <figure class="pullquote">
+        <p>보험은 가입할 때보다, 청구할 때 드러납니다.</p>
+        <span>보장점검 상담의 출발점</span>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ── FIELDS ─────────────────────────── -->
+  <section class="section" id="fields" aria-labelledby="fields-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">02 — 상담분야</span>
+        <h2 id="fields-title">주요 상담 분야</h2>
+        <p class="lead">보장 점검부터 청구 안내까지, 상담에서 다루는 네 가지 영역입니다.</p>
+      </div>
+
+      <div class="fields">
+        <article class="field">
+          <span class="idx">01</span>
+          <h3>보장 분석 &amp; 리모델링</h3>
+          <p class="sub">중복 특약 정리 · 암·2대질환 빈틈 점검</p>
+          <ul>
+            <li>같은 보장을 두 번 내고 있는 특약 찾기</li>
+            <li>일반암·유사암·소액암 구성과 진단비 겹침 확인</li>
+            <li>뇌혈관·심장질환(2대질환) 담보 유무 점검</li>
+            <li>실손 중복 가입과 갱신형 비중 정리</li>
+          </ul>
+        </article>
+
+        <article class="field">
+          <span class="idx">02</span>
+          <h3>건강 · 간병 · 유병자 대비</h3>
+          <p class="sub">3·5·5 / 5·10·5 등 병력 맞춤 설계</p>
+          <ul>
+            <li>병력·복약 이력에 맞는 고지 유형 비교 (3·5·5, 5·10·5 등)</li>
+            <li>간병·치매·요양 관련 보장의 실제 지급 조건 확인</li>
+            <li>가입 가능 나이와 감액·면책 기간 안내</li>
+            <li>부모님·배우자 대신 준비하는 경우의 설계 순서</li>
+          </ul>
+        </article>
+
+        <article class="field">
+          <span class="idx">03</span>
+          <h3>연금 · 은퇴 현금흐름</h3>
+          <p class="sub">금리 변화 대비 · 노후 자금 준비</p>
+          <ul>
+            <li>은퇴 후 매달 들어오는 돈의 구조 정리</li>
+            <li>확정형·변동형 비중과 금리 방향의 관계</li>
+            <li>연금 개시 시점과 수령 방식 비교</li>
+            <li>국민연금·퇴직연금과의 역할 구분</li>
+          </ul>
+        </article>
+
+        <article class="field">
+          <span class="idx">04</span>
+          <h3>청구 &amp; 검사 전 가이드</h3>
+          <p class="sub">청구 누락 방지 · 검사·진단 코드 안내</p>
+          <ul>
+            <li>검사 전에 미리 확인하는 담보와 청구 서류</li>
+            <li>상해·질병 구분과 진단 코드(KCD) 확인 포인트</li>
+            <li>수술비·골절비 청구에서 자주 빠지는 항목</li>
+            <li>청구 누락이 생기기 쉬운 서류·기간 안내</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── COLUMN ─────────────────────────── -->
+  <section class="section" id="column" aria-labelledby="column-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">03 — 보험칼럼</span>
+        <h2 id="column-title">알아두면 청구가 달라지는 이야기</h2>
+        <p class="lead">
+          상담에서 자주 나오는 질문 세 가지를 정리했습니다. 제목을 누르면 내용이 펼쳐집니다.
+          특정 상품이나 지급 금액을 권하는 글이 아니라, 구조와 기준을 설명하는 글입니다.
+        </p>
+      </div>
+
+      <div class="articles">
+
+        <!-- article 1 -->
+        <details class="article">
+          <summary>
+            <span class="a-head">
+              <span class="tag">검사 · 영상</span>
+              <span class="a-title">뇌 CT · MRI · MRA, 언제 무엇을 찍을까?</span>
+              <span class="sum">이름은 비슷해도 보는 대상이 다릅니다. <b>CT는 응급·출혈, MRI는 뇌 조직, MRA는 뇌 혈관.</b></span>
+            </span>
+            <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </summary>
+          <div class="article-inner">
+            <h4>세 검사의 차이</h4>
+            <div class="table-wrap">
+              <table>
+                <caption>뇌 영상 검사 비교 (일반적인 설명)</caption>
+                <thead>
+                  <tr><th scope="col">구분</th><th scope="col">주로 보는 것</th><th scope="col">특징</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>CT</td><td data-label="주로 보는 것">급성 뇌출혈(터진 혈관), 두개골 골절</td><td data-label="특징">1~5분으로 가장 빠름, 방사선 노출 있음</td></tr>
+                  <tr><td>MRI</td><td data-label="주로 보는 것">뇌 조직 — 초기·미세 뇌경색, 종양, 위축</td><td data-label="특징">20~30분, 방사선 없음, 조직 변화에 민감</td></tr>
+                  <tr><td>MRA</td><td data-label="주로 보는 것">뇌 혈관 — 협착(좁아짐), 동맥류(풍선처럼 부풀어 오름)</td><td data-label="특징">혈관만 집중해서 확인, 방사선 없음</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              정리하면 <strong>CT는 응급 상황에서 출혈과 뼈</strong>를, <strong>MRI는 뇌 조직</strong>을,
+              <strong>MRA는 뇌 혈관</strong>을 보는 검사입니다. 갑작스러운 마비·언어 장애·심한 두통처럼 응급이 의심되는 상황에서는
+              CT가 먼저인 경우가 많고, 원인을 정밀하게 보려는 단계에서는 MRI·MRA가 쓰입니다.
+            </p>
+
+            <h4>경동맥에서 플라크(흰 줄) 소견이 나왔다면</h4>
+            <ul>
+              <li><strong>1차 · 경동맥 초음파</strong> — 혈관이 실제로 얼마나 좁아졌는지, 혈류에 문제가 없는지 확인합니다.</li>
+              <li><strong>2차 · 뇌 MRA</strong> — 목을 지나 뇌로 올라간 혈관에도 협착이 있는지 확인하는 검사입니다.</li>
+              <li><strong>함께 · 뇌 MRI + MRA</strong> — 어지럼·저림 같은 증상이 있거나 고혈압·당뇨·고지혈증이 있다면, 작은 뇌경색 흔적까지 함께 보는 경우가 많습니다.</li>
+            </ul>
+            <div class="note">
+              검사 종류와 순서는 증상과 의료진의 판단에 따라 달라집니다. 보험 청구에서는 검사 목적과 결과지가 함께 필요하므로,
+              검사를 예약하기 전에 가입된 담보(질병 vs 상해, 검사비 특약 여부)를 먼저 확인해 두면 좋습니다.
+            </div>
+            <p class="cite">※ 본 내용은 일반적인 의학 정보를 정리한 것으로, 진단이나 치료를 대신하지 않습니다.</p>
+          </div>
+        </details>
+
+        <!-- article 2 -->
+        <details class="article">
+          <summary>
+            <span class="a-head">
+              <span class="tag">금리 · 보험료</span>
+              <span class="a-title">금리가 내려가면 왜 보험료가 오를까?</span>
+              <span class="sum">보험료는 “미래에 드릴 돈”을 미리 모으는 구조입니다. <b>가정 수익률이 낮아지면 같은 돈을 만들기 위해 더 많은 원금이 필요합니다.</b></span>
+            </span>
+            <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </summary>
+          <div class="article-inner">
+            <h4>예정이율이란</h4>
+            <p>
+              보험사는 보험료를 받아 두었다가 나중에 보험금·만기환급금·연금으로 돌려줍니다.
+              이때 “이 돈이 운용되면 연 몇 %의 수익이 날 것”이라고 미리 가정하는 이율이 <strong>예정이율</strong>입니다.
+              보험료는 이 가정 위에서 계산됩니다.
+            </p>
+
+            <h4>“10년 뒤 1억”으로 보면</h4>
+            <p>
+              10년 뒤 1억 원을 만들어야 한다고 가정해 보겠습니다. 가정 수익률이 높으면 지금 필요한 원금은 적고,
+              낮으면 더 많이 필요합니다.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <caption>10년 뒤 1억 원을 만들기 위해 지금 필요한 원금 (단순 복리 예시)</caption>
+                <thead>
+                  <tr><th scope="col">가정 수익률</th><th scope="col">지금 필요한 원금</th><th scope="col">차이</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>연 5%</td><td data-label="지금 필요한 원금">약 6,140만 원</td><td data-label="차이">기준</td></tr>
+                  <tr><td>연 3%</td><td data-label="지금 필요한 원금">약 7,440만 원</td><td data-label="차이">+ 약 1,300만 원</td></tr>
+                  <tr><td>연 2%</td><td data-label="지금 필요한 원금">약 8,200만 원</td><td data-label="차이">+ 약 2,060만 원</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              같은 1억을 만들기 위해 <strong>연 5%일 때는 6,140만 원, 연 3%일 때는 7,440만 원</strong>이 필요합니다.
+              보험료로 바꿔 보면, 수익률 가정이 낮아질수록 같은 보장을 위해 매달 내는 돈이 늘어나는 구조입니다.
+            </p>
+
+            <h4>그래서 실제로는</h4>
+            <ul>
+              <li><strong>신규 가입</strong> — 금리 하락기에는 같은 보장에 보험료가 오르거나, 같은 보험료로 받는 보장이 줄어들 수 있습니다.</li>
+              <li><strong>기존 계약</strong> — 가입 시점의 조건이 그대로 유지됩니다. 이미 가입한 보험료가 지금 금리 때문에 다시 계산되지는 않습니다.</li>
+              <li><strong>갱신형</strong> — 갱신 시점의 요율이 새로 적용되므로, 갱신 주기와 인상 폭을 미리 확인해 두는 것이 좋습니다.</li>
+            </ul>
+            <div class="note">
+              위 숫자는 구조를 설명하기 위한 단순 복리 계산 예시이며, 실제 상품의 수익률이나 보험료와 다릅니다.
+              보험료는 상품·나이·성별·건강 상태·납입 기간에 따라 달라집니다.
+            </div>
+            <p class="cite">※ 본 내용은 일반적인 구조 설명으로, 특정 상품의 수익률을 의미하지 않습니다.</p>
+          </div>
+        </details>
+
+        <!-- article 3 -->
+        <details class="article">
+          <summary>
+            <span class="a-head">
+              <span class="tag">청구 · 코드</span>
+              <span class="a-title">골절·수술 청구 전 꼭 확인할 코드 차이</span>
+              <span class="sum">청구에서 갈리는 건 두 가지입니다. <b>원인(상해 vs 질병)</b>과 <b>부위 코드</b>. 척추는 경추·요추·꼬리뼈가 모두 다릅니다.</span>
+            </span>
+            <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </summary>
+          <div class="article-inner">
+            <h4>① 원인 — 상해인가, 질병인가</h4>
+            <p>
+              넘어져서 부러진 골절은 <strong>상해</strong>, 골다공증으로 뼈가 주저앉은 압박골절은 <strong>질병</strong>으로 분류됩니다.
+              상해 담보만 가입되어 있다면 질병으로 분류된 골절은 청구 대상이 아닐 수 있어, 진단서의 원인 구분이 먼저입니다.
+            </p>
+
+            <h4>② 부위 — 척추는 코드가 따로입니다</h4>
+            <div class="table-wrap">
+              <table>
+                <caption>척추 부위별 골절 분류(KCD) 예시</caption>
+                <thead>
+                  <tr><th scope="col">부위</th><th scope="col">명칭</th><th scope="col">골절 코드</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>경추</td><td data-label="명칭">목뼈 (C1~C7)</td><td data-label="골절 코드">S12</td></tr>
+                  <tr><td>흉추</td><td data-label="명칭">등뼈 (T1~T12)</td><td data-label="골절 코드">S22</td></tr>
+                  <tr><td>요추</td><td data-label="명칭">허리뼈 (L1~L5)</td><td data-label="골절 코드">S32.0</td></tr>
+                  <tr><td>천추</td><td data-label="명칭">엉치뼈</td><td data-label="골절 코드">S32.1</td></tr>
+                  <tr><td>미추</td><td data-label="명칭">꼬리뼈</td><td data-label="골절 코드">S32.2</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              <strong>꼬리뼈는 요추에 포함되지 않습니다.</strong> 요추 골절은 S32.0, 꼬리뼈 골절은 S32.2로 코드가 다릅니다.
+              사고로 생긴 골절이라면 일반 골절진단비는 두 부위 모두 지급되는 경우가 많지만, <strong>5대골절·특정골절 특약</strong>은 약관의 분류표에
+              S32 전체가 들어가는지, S32.0만 들어가는지에 따라 지급 여부가 갈립니다.
+            </p>
+
+            <h4>③ 수술인가, 처치인가</h4>
+            <p>
+              도수치료·부목·석고 고정·견인처럼 절개 없이 하는 처치는 수술비 특약의 “수술”에 해당하지 않는 경우가 많습니다.
+              약관의 수술 정의(절개 여부, 시술 포함 범위)를 확인하고, 진단서에 수술명이 어떻게 기재됐는지 보는 것이 정확합니다.
+            </p>
+
+            <h4>청구 전 체크리스트</h4>
+            <ul>
+              <li>진단서에 <strong>상해·질병 구분</strong>과 <strong>KCD 코드</strong>가 적혀 있는지</li>
+              <li>사고 경위(언제, 어떻게)와 첫 진단일이 함께 기재됐는지</li>
+              <li>가입된 특약의 분류표에 해당 코드가 포함되는지</li>
+              <li>검사·수술 전에 담보와 필요 서류를 미리 확인했는지</li>
+            </ul>
+            <div class="note">
+              코드와 분류는 보험사 약관과 심사 기준에 따라 다를 수 있습니다. 청구 전에는 가입된 증권의 분류표를 기준으로 확인하는 것이 우선입니다.
+            </div>
+            <p class="cite">※ 본 내용은 일반적인 청구 안내로, 개별 계약의 지급 여부를 확정하지 않습니다.</p>
+          </div>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ────────────────────────── -->
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">04 — 무료점검 · 문의</span>
+        <h2 id="contact-title">무료 보장점검 · 상담 문의</h2>
+        <p class="lead">
+          증권이나 가입설계서를 보내주시면 중복과 빈틈을 정리해 드립니다.
+          아래에 내용을 남기고 <strong>문의 문구를 복사</strong>해 문자로 보내주셔도 됩니다.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <div>
+          <ul class="checklist">
+            <li><span class="n">01</span><div><b>중복 점검</b> — 같은 보장을 두 번 내고 있는 특약, 겹치는 실손</div></li>
+            <li><span class="n">02</span><div><b>빈틈 점검</b> — 암·뇌혈관·심장질환 담보의 구성과 공백</div></li>
+            <li><span class="n">03</span><div><b>구조 정리</b> — 갱신형 비중, 납입기간, 만기 구조</div></li>
+            <li><span class="n">04</span><div><b>청구 안내</b> — 검사 전 확인할 담보와 서류</div></li>
+          </ul>
+
+          <div class="call-block">
+            <span class="k">전화 상담</span>
+            <a class="tel" href="tel:01048719395">010-4871-9395</a>
+            <p class="hint">한경만 담당자 · 현대홈쇼핑GA<br>통화가 어려우면 문자로 남겨 주세요.</p>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3>보장점검 문의 남기기</h3>
+          <p class="form-lead">성함과 연락처만 있으면 됩니다. 나머지는 편하게 적어 주세요.</p>
+
+          <form id="inquiryForm" novalidate>
+            <div class="f">
+              <label for="f-name">성함<span class="req" aria-hidden="true">*</span></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" placeholder="예) 홍길동" maxlength="20">
+            </div>
+
+            <div class="f">
+              <label for="f-phone">연락처<span class="req" aria-hidden="true">*</span></label>
+              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="예) 010-1234-5678" maxlength="20">
+            </div>
+
+            <div class="f">
+              <span class="group-label" id="topic-label">궁금한 분야</span>
+              <div class="chips" id="topicChips" role="group" aria-labelledby="topic-label">
+                <button type="button" class="chip" aria-pressed="false" data-value="보장 분석 · 리모델링">보장 분석 · 리모델링</button>
+                <button type="button" class="chip" aria-pressed="false" data-value="건강 · 간병 · 유병자">건강 · 간병 · 유병자</button>
+                <button type="button" class="chip" aria-pressed="false" data-value="연금 · 은퇴 현금흐름">연금 · 은퇴 현금흐름</button>
+                <button type="button" class="chip" aria-pressed="false" data-value="청구 · 검사 전 안내">청구 · 검사 전 안내</button>
+                <button type="button" class="chip" aria-pressed="false" data-value="아직 잘 모르겠음">아직 잘 모르겠음</button>
+              </div>
+            </div>
+
+            <div class="f">
+              <label for="f-memo">한 줄 메모</label>
+              <textarea id="f-memo" name="memo" maxlength="160" placeholder="예) 40대 직장인, 기존 암보험 2개 중복인지 궁금합니다."></textarea>
+              <div class="counter"><span id="memoCount">0</span> / 160</div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-primary" id="copyBtn" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M6 15H5.5A1.5 1.5 0 0 1 4 13.5v-8A1.5 1.5 0 0 1 5.5 4h8A1.5 1.5 0 0 1 15 5.5V6" stroke-linecap="round"/></svg>
+                문의 문구 복사
+              </button>
+              <button type="button" class="btn btn-ghost" id="clearBtn">입력 지우기</button>
+            </div>
+            <p class="status" id="status" role="status" aria-live="polite">성함과 연락처를 입력하면 복사할 수 있습니다.</p>
+          </form>
+
+          <div class="preview">
+            <div class="preview-head">
+              <span class="k">보낼 문의 문구</span>
+              <span class="h">길게 눌러 복사 · 문자에 붙여넣기</span>
+            </div>
+            <pre class="request empty" id="requestBox" aria-label="문의 문구 미리보기"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <span class="foot-name">한경만 담당자<em>현대홈쇼핑GA</em></span>
+      <a class="foot-tel" href="tel:01048719395">010-4871-9395</a>
+    </div>
+    <p class="disclaimer">
+      <strong>안내</strong> · 이 페이지는 보험 상품의 판매·권유가 아닌 정보 제공과 상담 안내를 목적으로 합니다.
+      특정 상품명이나 지급 금액은 표기하지 않았으며, 실제 보장 내용과 지급 조건은 가입한 상품의 약관과 상품설명서를 기준으로 합니다.
+      보험은 해약환급금이 납입한 보험료보다 적을 수 있고, 상품·나이·건강 상태에 따라 가입이 제한되거나 조건이 달라질 수 있습니다.
+    </p>
+    <p class="copyright">© 2026 한경만 · 현대홈쇼핑GA</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ── storage (safe) ─────────────────── */
+  var KEYS = {
+    name:  "personal-site.inquiry.name",
+    phone: "personal-site.inquiry.phone",
+    topic: "personal-site.inquiry.topic",
+    memo:  "personal-site.inquiry.memo"
+  };
+  function store(key, value){
+    try{ window.localStorage.setItem(key, value); }catch(e){}
+  }
+  function read(key){
+    try{ return window.localStorage.getItem(key); }catch(e){ return null; }
+  }
+  function drop(key){
+    try{ window.localStorage.removeItem(key); }catch(e){}
+  }
+
+  /* ── elements ───────────────────────── */
+  var nameEl  = document.getElementById("f-name");
+  var phoneEl = document.getElementById("f-phone");
+  var memoEl  = document.getElementById("f-memo");
+  var chips   = Array.prototype.slice.call(document.querySelectorAll("#topicChips .chip"));
+  var memoCount = document.getElementById("memoCount");
+  var copyBtn = document.getElementById("copyBtn");
+  var clearBtn = document.getElementById("clearBtn");
+  var statusEl = document.getElementById("status");
+  var requestBox = document.getElementById("requestBox");
+
+  var topic = "";
+  var clearArmed = false;
+  var clearTimer = null;
+
+  function setStatus(text, kind){
+    statusEl.textContent = text;
+    statusEl.className = "status" + (kind ? " " + kind : "");
+  }
+
+  function buildText(){
+    var name = nameEl.value.trim();
+    var phone = phoneEl.value.trim();
+    var memo = memoEl.value.trim();
+    var lines = ["[무료 보장점검 문의]", ""];
+    lines.push("· 성함: " + (name || "-"));
+    lines.push("· 연락처: " + (phone || "-"));
+    lines.push("· 궁금한 분야: " + (topic || "선택 안 함"));
+    if (memo) lines.push("· 남기실 말: " + memo);
+    return lines.join("\n");
+  }
+
+  function refresh(){
+    var text = buildText();
+    var ready = nameEl.value.trim().length > 0 && phoneEl.value.trim().length > 0;
+    requestBox.textContent = ready ? text : "성함과 연락처를 입력하시면\n보내실 문의 문구가 여기에 정리됩니다.";
+    requestBox.classList.toggle("empty", !ready);
+    copyBtn.disabled = !ready;
+    memoCount.textContent = String(memoEl.value.length);
+  }
+
+  /* ── phone formatting ───────────────── */
+  function formatPhone(value){
+    var digits = value.replace(/[^0-9]/g, "");
+    if (digits.length === 11 && digits.slice(0,3) === "010"){
+      return digits.slice(0,3) + "-" + digits.slice(3,7) + "-" + digits.slice(7);
+    }
+    if (digits.length === 10 && digits.slice(0,2) === "02"){
+      return digits.slice(0,2) + "-" + digits.slice(2,6) + "-" + digits.slice(6);
+    }
+    if (digits.length === 10){
+      return digits.slice(0,3) + "-" + digits.slice(3,6) + "-" + digits.slice(6);
+    }
+    return value;
+  }
+
+  /* ── restore saved values (no writes on load) ── */
+  (function restore(){
+    var n = read(KEYS.name);
+    var p = read(KEYS.phone);
+    var t = read(KEYS.topic);
+    var m = read(KEYS.memo);
+    if (n) nameEl.value = n;
+    if (p) phoneEl.value = p;
+    if (m) memoEl.value = m;
+    if (t){
+      topic = t;
+      chips.forEach(function(c){
+        c.setAttribute("aria-pressed", c.getAttribute("data-value") === t ? "true" : "false");
+      });
+    }
+    refresh();
+  })();
+
+  /* ── inputs ─────────────────────────── */
+  document.getElementById("inquiryForm").addEventListener("submit", function(e){
+    e.preventDefault();
+  });
+  nameEl.addEventListener("input", function(){
+    store(KEYS.name, nameEl.value);
+    refresh();
+  });
+  phoneEl.addEventListener("input", function(){
+    store(KEYS.phone, phoneEl.value);
+    refresh();
+  });
+  phoneEl.addEventListener("blur", function(){
+    var formatted = formatPhone(phoneEl.value.trim());
+    if (formatted !== phoneEl.value){
+      phoneEl.value = formatted;
+      store(KEYS.phone, formatted);
+      refresh();
+    }
+  });
+  memoEl.addEventListener("input", function(){
+    store(KEYS.memo, memoEl.value);
+    memoCount.textContent = String(memoEl.value.length);
+    refresh();
+  });
+
+  chips.forEach(function(chip){
+    chip.addEventListener("click", function(){
+      var value = chip.getAttribute("data-value");
+      topic = (topic === value) ? "" : value;
+      chips.forEach(function(c){
+        c.setAttribute("aria-pressed", c.getAttribute("data-value") === topic ? "true" : "false");
+      });
+      store(KEYS.topic, topic);
+      setStatus(topic ? "선택: " + topic : "분야 선택을 해제했습니다.");
+      refresh();
+    });
+  });
+
+  /* ── copy ───────────────────────────── */
+  function selectBox(){
+    try{
+      var range = document.createRange();
+      range.selectNodeContents(requestBox);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      return true;
+    }catch(e){
+      return false;
+    }
+  }
+
+  copyBtn.addEventListener("click", function(){
+    var selected = selectBox();
+    var copied = false;
+    if (selected){
+      try{ copied = document.execCommand("copy"); }catch(e){ copied = false; }
+    }
+    if (copied){
+      setStatus("복사했습니다. 문자에 붙여넣어 보내주세요.", "ok");
+    }else{
+      setStatus("문구가 선택되어 있습니다. 길게 눌러 ‘복사’를 눌러 주세요.", "warn");
+    }
+  });
+
+  /* ── clear (two-step, no dialogs) ───── */
+  clearBtn.addEventListener("click", function(){
+    if (!clearArmed){
+      clearArmed = true;
+      clearBtn.textContent = "한 번 더 누르면 지워집니다";
+      setStatus("입력한 내용을 지우려면 한 번 더 눌러 주세요.", "warn");
+      clearTimeout(clearTimer);
+      clearTimer = setTimeout(function(){
+        clearArmed = false;
+        clearBtn.textContent = "입력 지우기";
+        setStatus("성함과 연락처를 입력하면 복사할 수 있습니다.");
+      }, 4000);
+      return;
+    }
+
+    clearArmed = false;
+    clearTimeout(clearTimer);
+    clearBtn.textContent = "입력 지우기";
+    nameEl.value = "";
+    phoneEl.value = "";
+    memoEl.value = "";
+    topic = "";
+    chips.forEach(function(c){ c.setAttribute("aria-pressed", "false"); });
+    [KEYS.name, KEYS.phone, KEYS.memo, KEYS.topic].forEach(drop);
+    memoCount.textContent = "0";
+    refresh();
+    setStatus("입력한 내용을 지웠습니다.");
+  });
+
+  /* ── scroll spy ─────────────────────── */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll("#nav a"));
+  var sections = navLinks.map(function(a){
+    return document.querySelector(a.getAttribute("href"));
+  }).filter(Boolean);
+
+  if ("IntersectionObserver" in window && sections.length){
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (!entry.isIntersecting) return;
+        var id = "#" + entry.target.id;
+        navLinks.forEach(function(a){
+          a.classList.toggle("active", a.getAttribute("href") === id);
+        });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
+    sections.forEach(function(s){ observer.observe(s); });
+  }
+
+  /* ── open only one article at a time ── */
+  var articles = Array.prototype.slice.call(document.querySelectorAll("details.article"));
+  articles.forEach(function(item){
+    item.addEventListener("toggle", function(){
+      if (!item.open) return;
+      articles.forEach(function(other){
+        if (other !== item) other.open = false;
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
