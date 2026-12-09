@@ -852,6 +852,26 @@
     color:var(--navy-muted);
     line-height:1.6;
   }
+  .call-block .sms-link{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    margin-top:13px;
+    padding:7px 12px;
+    font-size:12px;
+    font-weight:600;
+    color:var(--on-navy);
+    text-decoration:none;
+    border:1px solid rgba(200,146,42,.55);
+    border-radius:2px;
+    transition:background .18s,border-color .18s,color .18s;
+  }
+  .call-block .sms-link:hover{
+    background:rgba(200,146,42,.16);
+    border-color:var(--gold);
+    color:var(--gold);
+  }
+  .call-block .sms-link svg{width:13px;height:13px;flex:0 0 auto;}
 
   .form-card{
     position:relative;
@@ -947,7 +967,11 @@
     gap:8px;
     margin-top:18px;
   }
-  .form-actions .btn{flex:1 1 auto;}
+  .form-actions .btn{flex:1 1 auto;min-width:0;}
+  @media (max-width:560px){
+    .form-actions{flex-direction:column;}
+    .form-actions .btn{flex:0 0 auto;width:100%;}
+  }
   .status{
     min-height:1.2em;
     margin-top:10px;
@@ -1446,7 +1470,7 @@
         <h2 id="contact-title">무료 보장점검 · 상담 문의</h2>
         <p class="lead">
           증권이나 가입설계서를 보내 주시면 중복과 빈틈을 정리해 드립니다.
-          아래에 내용을 남기고 <strong>문의 문구를 복사</strong>해 문자로 보내 주셔도 됩니다.
+          아래에 내용을 남긴 뒤 <strong>문자로 바로 보내기</strong>나 <strong>문의 문구 복사</strong>로 편하게 전해 주세요.
         </p>
       </div>
 
@@ -1463,6 +1487,10 @@
             <span class="k">전화 상담</span>
             <a class="tel" href="tel:01048719395">010-4871-9395</a>
             <p class="hint">한경만 담당자 · 현대홈쇼핑GA<br>통화가 어려우면 문자로 남겨 주세요.</p>
+            <a class="sms-link" href="sms:01048719395">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 11.8c0 3.4-3.6 6.2-8 6.2-1 0-2-.15-2.9-.42L5 20v-3.2C3.75 15.7 3 13.9 3 11.8 3 8.4 6.6 5.6 11 5.6s9.5 2.8 9.5 6.2z" stroke-linejoin="round"/><path d="M8 10.4h6.5M8 13.2h4" stroke-linecap="round"/></svg>
+              문자 상담
+            </a>
           </div>
         </div>
 
@@ -1499,13 +1527,17 @@
             </div>
 
             <div class="form-actions">
-              <button type="button" class="btn btn-primary" id="copyBtn" disabled>
+              <button type="button" class="btn btn-primary" id="smsBtn" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 11.8c0 3.4-3.6 6.2-8 6.2-1 0-2-.15-2.9-.42L5 20v-3.2C3.75 15.7 3 13.9 3 11.8 3 8.4 6.6 5.6 11 5.6s9.5 2.8 9.5 6.2z" stroke-linejoin="round"/><path d="M8 10.4h6.5M8 13.2h4" stroke-linecap="round"/></svg>
+                문자 보내기
+              </button>
+              <button type="button" class="btn btn-ghost" id="copyBtn" disabled>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M6 15H5.5A1.5 1.5 0 0 1 4 13.5v-8A1.5 1.5 0 0 1 5.5 4h8A1.5 1.5 0 0 1 15 5.5V6" stroke-linecap="round"/></svg>
                 문의 문구 복사
               </button>
               <button type="button" class="btn btn-ghost" id="clearBtn">입력 지우기</button>
             </div>
-            <p class="status" id="status" role="status" aria-live="polite">성함과 연락처를 입력하면 복사할 수 있습니다.</p>
+            <p class="status" id="status" role="status" aria-live="polite">성함과 연락처를 입력하면 문자로 보내거나 복사할 수 있습니다.</p>
           </form>
 
           <div class="preview">
@@ -1565,6 +1597,7 @@
   var chips   = Array.prototype.slice.call(document.querySelectorAll("#topicChips .chip"));
   var memoCount = document.getElementById("memoCount");
   var copyBtn = document.getElementById("copyBtn");
+  var smsBtn  = document.getElementById("smsBtn");
   var clearBtn = document.getElementById("clearBtn");
   var statusEl = document.getElementById("status");
   var requestBox = document.getElementById("requestBox");
@@ -1578,7 +1611,7 @@
     statusEl.className = "status" + (kind ? " " + kind : "");
   }
 
-  function buildText(){
+  function buildRequest(){
     var name = nameEl.value.trim();
     var phone = phoneEl.value.trim();
     var memo = memoEl.value.trim();
@@ -1590,12 +1623,19 @@
     return lines.join("\n");
   }
 
+  function smsLink(){
+    var body = encodeURIComponent(buildRequest());
+    var iOS = /(iPad|iPhone|iPod)/i.test(navigator.userAgent);
+    return "sms:01048719395" + (iOS ? "&body=" : "?body=") + body;
+  }
+
   function refresh(){
-    var text = buildText();
+    var text = buildRequest();
     var ready = nameEl.value.trim().length > 0 && phoneEl.value.trim().length > 0;
     requestBox.textContent = ready ? text : "성함과 연락처를 입력하시면\n보내실 문의 문구가 여기에 정리됩니다.";
     requestBox.classList.toggle("empty", !ready);
     copyBtn.disabled = !ready;
+    smsBtn.disabled = !ready;
     memoCount.textContent = String(memoEl.value.length);
   }
 
@@ -1698,6 +1738,12 @@
     }
   });
 
+  /* ── sms ────────────────────────────── */
+  smsBtn.addEventListener("click", function(){
+    setStatus("문자 앱을 엽니다. 전송 버튼을 눌러 보내 주세요.", "ok");
+    window.location.href = smsLink();
+  });
+
   /* ── clear (two-step, no dialogs) ───── */
   clearBtn.addEventListener("click", function(){
     if (!clearArmed){
@@ -1708,7 +1754,7 @@
       clearTimer = setTimeout(function(){
         clearArmed = false;
         clearBtn.textContent = "입력 지우기";
-        setStatus("성함과 연락처를 입력하면 복사할 수 있습니다.");
+        setStatus("성함과 연락처를 입력하면 문자로 보내거나 복사할 수 있습니다.");
       }, 4000);
       return;
     }
